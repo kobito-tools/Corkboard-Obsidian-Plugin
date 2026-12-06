@@ -2,9 +2,9 @@
    A bar across the top of the window, styled with Obsidian's own variables so
    it fits the default theme in light and dark mode.
 
-   Every selector is wrapped in :where() so it has zero specificity. A theme or
-   snippet can restyle the bar with plain class selectors, and can change the
-   size through these variables:
+   Selectors are wrapped in :where() so they have zero specificity (one
+   exception is marked below). A theme or snippet can restyle the bar with
+   plain class selectors, and can change the size through these variables:
      --cib-height       height of the bar and of the space kept above the app
      --cib-inset-start  space on the left (room for the macOS window buttons)
      --cib-inset-end    space on the right */
@@ -27,10 +27,11 @@
 }
 
 /* The window buttons are in the bar now, so the first tab row does not need
-   the extra space Obsidian leaves for them */
-:where(body.corkboard-info-bar-active.mod-macos.is-hidden-frameless:not(.is-fullscreen))
+   the extra space Obsidian leaves for them. This is the one rule that is not
+   wrapped in :where(), because it has to win over Obsidian's own rule. */
+body.corkboard-info-bar-active.mod-macos.is-hidden-frameless:not(.is-fullscreen)
   .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline-start: 8px;
+  padding-left: var(--size-4-2);
 }
 
 :where(.corkboard-info-bar) {
