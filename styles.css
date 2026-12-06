@@ -1,0 +1,140 @@
+/* Corkboard Info Bar
+   A bar across the top of the window, styled with Obsidian's own variables so
+   it fits the default theme in light and dark mode.
+
+   Every selector is wrapped in :where() so it has zero specificity. A theme or
+   snippet can restyle the bar with plain class selectors, and can change the
+   size through these variables:
+     --cib-height       height of the bar and of the space kept above the app
+     --cib-inset-start  space on the left (room for the macOS window buttons)
+     --cib-inset-end    space on the right */
+
+:where(body.corkboard-info-bar-active) {
+  --cib-height: 36px;
+  --cib-inset-start: 12px;
+  --cib-inset-end: 12px;
+}
+
+/* Hidden frame on macOS: the window buttons sit inside the bar */
+:where(body.corkboard-info-bar-active.mod-macos.is-hidden-frameless:not(.is-fullscreen)) {
+  --cib-inset-start: 80px;
+}
+
+/* Keep the app below the bar, so the bar never covers tabs or notes */
+:where(body.corkboard-info-bar-active:not(.is-mobile)) .app-container {
+  box-sizing: border-box;
+  padding-top: var(--cib-height);
+}
+
+/* The window buttons are in the bar now, so the first tab row does not need
+   the extra space Obsidian leaves for them */
+:where(body.corkboard-info-bar-active.mod-macos.is-hidden-frameless:not(.is-fullscreen))
+  .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: 8px;
+}
+
+:where(.corkboard-info-bar) {
+  position: fixed;
+  z-index: var(--layer-status-bar);
+  inset: 0 0 auto 0;
+  box-sizing: border-box;
+  height: var(--cib-height);
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: 0 var(--cib-inset-end) 0 var(--cib-inset-start);
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+  background-color: var(--titlebar-background, var(--background-secondary));
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  user-select: none;
+  /* The bar can be used to move the window; the labels stay clickable */
+  -webkit-app-region: drag;
+}
+
+:where(body.is-mobile) :where(.corkboard-info-bar) {
+  display: none;
+}
+
+:where(.corkboard-info-kobito) {
+  width: calc(var(--cib-height) - 8px);
+  height: calc(var(--cib-height) - 8px);
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+:where(.corkboard-info-widgets) {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+:where(.corkboard-info-widget) {
+  min-width: 0;
+  height: calc(var(--cib-height) - 12px);
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: 0 var(--size-4-2);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: none;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: var(--cursor);
+  -webkit-app-region: no-drag;
+}
+
+/* The current note gets the spare width */
+:where(.corkboard-info-widget:first-child) {
+  flex: 1 1 260px;
+}
+
+:where(.corkboard-info-widget:hover) {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+:where(.corkboard-info-widget:focus-visible) {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+:where(.corkboard-info-widget.is-dragging) {
+  opacity: 0.45;
+}
+
+/* Folded labels: icon only */
+:where(.corkboard-info-widget.is-collapsed) {
+  width: calc(var(--cib-height) - 12px);
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+}
+
+:where(.corkboard-info-widget.is-collapsed) :where(.corkboard-info-widget-label) {
+  display: none;
+}
+
+:where(.corkboard-info-widget-icon) {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  flex: 0 0 auto;
+  display: flex;
+}
+
+:where(.corkboard-info-widget-icon) svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  stroke-width: var(--icon-xs-stroke-width);
+}
+
+:where(.corkboard-info-widget-label) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

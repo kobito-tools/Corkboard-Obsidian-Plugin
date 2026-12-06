@@ -1,0 +1,43 @@
+# Creates a draft GitHub release when a version tag is pushed.
+# The tag must be the exact version in manifest.json (for example 1.0.0, no "v").
+# main.js is written by hand, so there is no build step.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches manifest.json and versions.json
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          version="$(jq -r .version manifest.json)"
+          min_app="$(jq -r .minAppVersion manifest.json)"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $tag does not match manifest.json version $version" >&2
+            exit 1
+          fi
+          if ! jq -e --arg m "$min_app" 'any(.[]; . == $m)' versions.json > /dev/null; then
+            echo "versions.json has no entry for minAppVersion $min_app" >&2
+            exit 1
+          fi
+
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release create "$tag" \
+            --title "$tag" \
+            --draft \
+            --notes-file "release-notes/$tag.md" \
+            main.js manifest.json styles.css

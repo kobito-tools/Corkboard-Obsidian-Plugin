@@ -1,0 +1,10 @@
+{
+  "id": "corkboard-info-bar",
+  "name": "Corkboard Info Bar",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Show the current note, character and line count, vault stats and a clock in a bar across the top of the window.",
+  "author": "kobito-tools",
+  "authorUrl": "https://github.com/kobito-tools",
+  "isDesktopOnly": true
+}

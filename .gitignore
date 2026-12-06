@@ -1,0 +1,5 @@
+# OS
+.DS_Store
+
+# Per-user state written by Obsidian when the plugin runs from this folder
+data.json
