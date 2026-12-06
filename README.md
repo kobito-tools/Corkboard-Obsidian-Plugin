@@ -1,10 +1,10 @@
-# Corkboard Info Bar
+# Corkboard Studio Info Bar
 
-Corkboard Info Bar is an Obsidian plugin that adds a thin bar across the top of the window. It shows the note you are working on, its character and line count, how many notes your vault has, when the note was last changed, and the time.
+Corkboard Studio Info Bar is an Obsidian plugin that adds a thin bar across the top of the window. It shows the note you are working on, its character and line count, how many notes your vault has, when the note was last changed, and the time.
 
 It follows Obsidian’s colors, so it fits the default theme in light and dark mode. With the [Corkboard Studio](https://github.com/kobito-tools/Corkboard-Obsidian-Theme) theme, the same bar becomes a wooden bar with paper labels.
 
-Corkboard Info Bar is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
+Corkboard Studio Info Bar is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
 
 ![The info bar with the default theme, light mode](docs/images/overview-light.jpg)
 
@@ -38,13 +38,13 @@ The screenshots were taken in a small vault of made-up notes, with Obsidian set 
 ### From Community plugins
 
 1. In Obsidian, open **Settings → Community plugins** and turn on community plugins if you have not already.
-2. Click **Browse**, search for “Corkboard Info Bar”, then click **Install** and **Enable**.
+2. Click **Browse**, search for “Corkboard Studio Info Bar”, then click **Install** and **Enable**.
 
 ### By hand
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](../../releases/latest).
-2. Make a folder named `corkboard-info-bar` in `.obsidian/plugins/` in your vault, and put the three files in it. `.obsidian` is a hidden folder; in Finder, press `⌘⇧.` to show it.
-3. In **Settings → Community plugins**, click the reload button next to **Installed plugins**, then turn on **Corkboard Info Bar**.
+2. Make a folder named `corkboard-studio-info-bar` in `.obsidian/plugins/` in your vault, and put the three files in it. `.obsidian` is a hidden folder; in Finder, press `⌘⇧.` to show it.
+3. In **Settings → Community plugins**, click the reload button next to **Installed plugins**, then turn on **Corkboard Studio Info Bar**.
 
 ## Settings
 
@@ -85,8 +85,8 @@ Bug reports and requests are welcome in [Issues](../../issues).
 
 ## License
 
-Corkboard Info Bar is released under the [MIT License](LICENSE).
+Corkboard Studio Info Bar is released under the [MIT License](LICENSE).
 
 The software is provided “as is”, without warranty of any kind. The author is not liable for any damage arising from its use. See [LICENSE](LICENSE) for details.
 
-Corkboard Info Bar is not affiliated with or endorsed by Obsidian.
+Corkboard Studio Info Bar is not affiliated with or endorsed by Obsidian.
