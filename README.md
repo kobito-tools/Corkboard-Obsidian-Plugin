@@ -58,15 +58,7 @@ There is no settings screen. The order of the labels and which ones are folded a
 
 ## Changing the look
 
-The plugin’s `styles.css` uses selectors with zero specificity (except one rule that removes the extra tab padding Obsidian keeps for the macOS window buttons), so a theme or snippet can restyle the bar with plain class names. The size is set with three variables on `body`:
-
-| Variable | Default | What it sets |
-|---|---|---|
-| `--cib-height` | `36px` | Height of the bar, and the space kept above the rest of the window |
-| `--cib-inset-start` | `12px` (`80px` on macOS with the hidden window frame) | Space on the left, for the macOS window buttons |
-| `--cib-inset-end` | `12px` | Space on the right |
-
-Class names: `.corkboard-info-bar`, `.corkboard-info-kobito`, `.corkboard-info-widgets`, `.corkboard-info-widget` (with `.is-collapsed` and `.is-dragging`), `.corkboard-info-widget-icon` and `.corkboard-info-widget-label`. While the plugin is on, `body` has the class `corkboard-info-bar-active`.
+A theme or CSS snippet can restyle the bar with plain class selectors; no `!important` is needed. The main class is `.corkboard-info-bar`, and each label is a `.corkboard-info-widget`. The height is set with `--cib-height` (default `36px`) on `body`.
 
 ## Known limitations
 
