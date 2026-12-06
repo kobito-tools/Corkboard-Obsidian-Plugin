@@ -2,7 +2,7 @@
 
 Corkboard Info Bar is an Obsidian plugin that adds a thin bar across the top of the window. It shows the note you are working on, its character and line count, how many notes your vault has, when the note was last changed, and the time.
 
-It follows Obsidian’s colors, so it fits the default theme in light and dark mode. With the [Corkboard Studio](https://github.com/kobito-tools/CorkboardStudio) theme, the same bar becomes a wooden bar with paper labels.
+It follows Obsidian’s colors, so it fits the default theme in light and dark mode. With the [Corkboard Studio](https://github.com/kobito-tools/Corkboard-Obsidian-Theme) theme, the same bar becomes a wooden bar with paper labels.
 
 Corkboard Info Bar is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
 
@@ -52,7 +52,7 @@ There is no settings screen. The order of the labels and which ones are folded a
 
 ## Use with Corkboard Studio
 
-[Corkboard Studio](https://github.com/kobito-tools/CorkboardStudio) is a community theme that turns Obsidian into a wooden desk with cork boards. Install it from **Settings → Appearance → Themes → Manage**. When it is on, the bar is drawn as wood, the labels as paper slips, and folded labels as brass pushpins.
+[Corkboard Studio](https://github.com/kobito-tools/Corkboard-Obsidian-Theme) is a community theme that turns Obsidian into a wooden desk with cork boards. Install it from **Settings → Appearance → Themes → Manage**. When it is on, the bar is drawn as wood, the labels as paper slips, and folded labels as brass pushpins.
 
 ![The info bar with Corkboard Studio, light and dark](docs/images/with-corkboard-studio.jpg)
 
