@@ -10,7 +10,7 @@ Corkboard Info Bar is part of [kobito-tools](https://github.com/kobito-tools), a
 
 ![The info bar with the default theme, dark mode](docs/images/overview-dark.jpg)
 
-The screenshots were taken in a made-up demo vault. Obsidian’s own labels appear in Japanese because the app was set to Japanese.
+The screenshots were taken in a small vault of made-up notes, with Obsidian set to English.
 
 ## What it shows
 
